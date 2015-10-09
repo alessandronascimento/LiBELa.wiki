@@ -5,3 +5,7 @@ The ligand flexibility is treated internally by the generation of multiple low-e
 For virtual screening purposes, the interaction energies can be pre-computed in molecular grids. The computation is done on the fly, assuming the geometric mean approximation.
 
 A Qt graphical user interface is available (see below) and is distributed together with the program.
+
+![](http://www.ifsc.usp.br/biotechmol/wordpress/wp-content/uploads/2015/01/Screenshot-from-2015-01-28-093000.png)
+
+LiBELa is available for the scientific community as precompiled binaries and source code. The details on how to obtain and install LiBELa will be provided soon.
