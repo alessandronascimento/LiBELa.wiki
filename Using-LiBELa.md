@@ -87,4 +87,17 @@ A typical LiBELa input file would look like this
     conformers_to_rank	        2
     conformer_generator	        GA
 
-The first section (#mode) indicates that docking mode is to be used.
+The lines beginning with "#" or "//" are ignored by parser and assumed to be a comment. 
+
+The first section (#mode) indicates that docking mode is to be used. Docking can be performed in parallel (if compiled with the OpenMP option) using up to 3 threads.
+
+The second section, defines the input files. An old _lig_mol2_ file option kept with no purpose in this context. Just repeat the _reflig_mol2_ file here. mol2_aa (mol2 amber atoms) option defines whether the atom types in the MOL2 file are in SYBYL or AMBER definition. We recommend using SYBYL. LiBELa internally converts this types to AMBER types using GAFF and AMBERFF99 force field parameters.
+
+The third section (#force field parameters) defines how the interaction energies should be computed. LiBELa has 4 different scoring functions:
+
+0. Smoothed AMBER force field + an empirical solvation function;
+1. Smoothed AMBER force field;
+2. AMBER force field + empirical solvation function;
+3. AMBER force field
+
+The option _scoring_function_ expects to receive one of these options (0-3). The options deltaij and deltaij_es define the smoothing parameters for the Smoothed potential and are relevant only if scoring_function is set to 0 or 1. The option use_grids define if the interaction energy will be computed directly from the atomic coordinates (slower) or through pre-computed grids. The size of the grid box is defined with the option (_grid_box_). The grid is computed defining the center of the box at the center of mass of the reference ligand. Finally, if the potential grids have to be computed, the option _write_grids_ should be called defining the name of the file where the grids will be saved. If grids were previously computed, it can be loaded with the option _load_grids_, followed by the file name.
