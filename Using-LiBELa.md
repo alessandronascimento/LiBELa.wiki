@@ -101,3 +101,32 @@ The third section (#force field parameters) defines how the interaction energies
 3. AMBER force field
 
 The option _scoring_function_ expects to receive one of these options (0-3). The options deltaij and deltaij_es define the smoothing parameters for the Smoothed potential and are relevant only if scoring_function is set to 0 or 1. The option use_grids define if the interaction energy will be computed directly from the atomic coordinates (slower) or through pre-computed grids. The size of the grid box is defined with the option (_grid_box_). The grid is computed defining the center of the box at the center of mass of the reference ligand. Finally, if the potential grids have to be computed, the option _write_grids_ should be called defining the name of the file where the grids will be saved. If grids were previously computed, it can be loaded with the option _load_grids_, followed by the file name.
+
+The _Optimization_ option defines parameters for the two optimization steps in LiBELa. _search_box_ defines the maximum allowed translation for the ligand in each direction. A full rotation over Euler's angles is always allowed. The _minimization_tolerance_ defines the convergence of the optimization methods, while _minimization_delta_ defines the step for optimization. Different optimization algorithms can be used within LiBELa:
+
+For overlay optimization, the following methods can be used:
+* lbfgs - [Low-storage BFGS] (http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Low-storage_BFGS)
+* ln_auglag - [Augmented Lagrangian algorithm](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Augmented_Lagrangian_algorithm)
+* ld_auglag - [Augmented Lagrangian algorithm](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Augmented_Lagrangian_algorithm)
+* mma - [Method of Moving Asymptotes] (http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#MMA_.28Method_of_Moving_Asymptotes.29_and_CCSA)
+* subplex - [Subplex] (http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Sbplx_.28based_on_Subplex.29)
+* cobyla - [Constrained Optimization BY Linear Approximations](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#COBYLA_.28Constrained_Optimization_BY_Linear_Approximations.29)
+* crs - [Controlled Random Search](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Controlled_Random_Search_.28CRS.29_with_local_mutation)
+* direct - [ DIviding RECTangles algorithm] (http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#DIRECT_and_DIRECT-L)
+* none
+
+For energy optimization, the following methods can be used:
+* lbfgs - [Low-storage BFGS] (http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Low-storage_BFGS)
+* cobyla - [Constrained Optimization BY Linear Approximations](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#COBYLA_.28Constrained_Optimization_BY_Linear_Approximations.29)
+* crs - [Controlled Random Search](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Controlled_Random_Search_.28CRS.29_with_local_mutation)
+* direct - [ DIviding RECTangles algorithm] (http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#DIRECT_and_DIRECT-L)
+* ld_auglag - [Augmented Lagrangian algorithm](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Augmented_Lagrangian_algorithm)
+* ln_auglag - [Augmented Lagrangian algorithm](http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#Augmented_Lagrangian_algorithm)
+* mma - [Method of Moving Asymptotes] (http://ab-initio.mit.edu/wiki/index.php/NLopt_Algorithms#MMA_.28Method_of_Moving_Asymptotes.29_and_CCSA)
+* simplex
+* stogo
+* isres
+* esch
+* subplex
+* SA
+* none
